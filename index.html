@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Language Independent ATM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="atm-container">
+    <button id="global-help-btn" onclick="getHelp()">?</button>
+
+    <div id="screen-welcome" class="screen active">
+        <h1 id="txt-welcome">WELCOME!</h1>
+        <button class="btn-large blinking-btn" onclick="navigateTo('screen-language', 'Which language do you want?')">PLEASE INSERT YOUR CARD.</button>
+    </div>
+
+    <div id="screen-language" class="screen">
+        <h1>SELECT LANGUAGE / भाषा चुनें / భాషను ఎంచుకోండి</h1>
+        <div class="menu-grid">
+            <button class="btn-large" onclick="setLanguage('en')">ENGLISH</button>
+            <button class="btn-large" onclick="setLanguage('hi')">हिन्दी (HINDI)</button>
+            <button class="btn-large" onclick="setLanguage('te')">తెలుగు (TELUGU)</button>
+        </div>
+    </div>
+
+    <div id="screen-pin" class="screen">
+        <h1 id="txt-enter-pin">ENTER PIN</h1>
+        <input type="password" id="pin-display" maxlength="4" placeholder="****" readonly>
+        <div id="pin-error" class="error-msg"></div>
+        <div class="keypad" id="pin-keypad"></div>
+    </div>
+
+    <div id="screen-menu" class="screen">
+        <h1 id="txt-select-option">SELECT OPTION</h1>
+        <div class="menu-grid">
+            <button class="btn-large" id="btn-withdraw" onclick="navigateTo('screen-withdraw', '')">WITHDRAW CASH</button>
+            <button class="btn-large" id="btn-balance" onclick="showBalance()">CHECK BALANCE</button>
+            <button class="btn-large" id="btn-activity" onclick="showHistory()">VIEW ACTIVITY</button>
+            <button class="btn-large exit-btn" id="btn-exit" onclick="logout()">EXIT</button>
+        </div>
+    </div>
+
+    <div id="screen-balance" class="screen">
+        <h1 id="txt-your-money">YOUR MONEY</h1>
+        <div id="balance-display" class="balance-box">₹0</div>
+        <button class="btn-large" id="btn-back-1" onclick="navigateTo('screen-menu', '')">GO BACK</button>
+    </div>
+
+    <div id="screen-history" class="screen">
+        <h1 id="txt-recent-activity">RECENT ACTIVITY</h1>
+        <div id="history-list" class="history-container"></div>
+        <button class="btn-large" id="btn-back-2" onclick="navigateTo('screen-menu', '')">GO BACK</button>
+    </div>
+
+    <div id="screen-withdraw" class="screen">
+        <h1 id="txt-how-much">HOW MUCH?</h1>
+        <input type="text" id="withdraw-display" placeholder="₹ 0" readonly>
+        <div id="withdraw-error" class="error-msg"></div>
+        <div class="keypad" id="withdraw-keypad"></div>
+    </div>
+
+    <div id="screen-collect" class="screen">
+        <h1 id="txt-success" style="color: #28a745;">SUCCESS</h1>
+        <div class="msg-box collect-blink" id="txt-collect-msg">PLEASE COLLECT<br>YOUR MONEY</div>
+        <div class="success-actions">
+            <button class="btn-large" id="btn-check-final" style="border-color: #ffb300;" onclick="showBalance()">CHECK BALANCE</button>
+            <button class="btn-small-exit" id="btn-exit-final" onclick="logout()">EXIT</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
